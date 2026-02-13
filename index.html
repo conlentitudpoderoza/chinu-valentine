@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Chinu <3</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Georgia, serif;
+    background:black;
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* Intro */
+#intro{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    font-weight:bold;
+}
+
+/* Falling intro roses (BIGGER) */
+.rose{
+    position:fixed;
+    top:-80px;
+    font-size:60px; /* Increased size */
+    animation:introFall linear infinite;
+    pointer-events:none;
+}
+
+@keyframes introFall{
+    to{ transform:translateY(120vh); }
+}
+
+/* Main content */
+#main{
+    display:none;
+    min-height:100vh;
+    padding-top:80px;
+    background:linear-gradient(to bottom,#1a001a,#660033);
+}
+
+/* Buttons */
+button{
+    padding:12px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:white;
+    color:#660033;
+}
+
+#noBtn{
+    background:#ff4d6d;
+    color:white;
+    position:absolute;
+}
+
+/* Shake */
+@keyframes shake{
+    0%{transform:translate(0,0);}
+    25%{transform:translate(-5px,5px);}
+    50%{transform:translate(5px,-5px);}
+    75%{transform:translate(-5px,-5px);}
+    100%{transform:translate(0,0);}
+}
+
+.shake{
+    animation:shake 0.3s;
+}
+
+/* Falling celebration items (MUCH BIGGER) */
+.falling{
+    position:fixed;
+    top:-100px;
+    font-size:80px; /* Increased size */
+    animation:fallDown linear forwards;
+    pointer-events:none;
+    z-index:9999;
+}
+
+@keyframes fallDown{
+    to{ transform:translateY(120vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">For Chinu <3</div>
+
+<div id="main">
+    <h1 id="question">Chinu, will you be my Valentine? <3</h1>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<script>
+
+/* Intro Roses */
+for(let i=0;i<25;i++){
+    let r=document.createElement("div");
+    r.className="rose";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(r);
+}
+
+/* Show main after 4 seconds */
+setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+    document.getElementById("main").style.display="block";
+    moveNo();
+},4000);
+
+let yes=document.getElementById("yesBtn");
+let no=document.getElementById("noBtn");
+let question=document.getElementById("question");
+
+let messages=[
+"Are you sure?",
+"Are you really sure?",
+"Think twice Chinu...",
+"This is your last chance...",
+"You can't escape destiny <3"
+];
+
+let msgIndex=0;
+let yesSize=16;
+
+/* Move NO button */
+function moveNo(){
+    no.style.left=Math.random()*70+"vw";
+    no.style.top=Math.random()*70+"vh";
+}
+
+/* Shake screen */
+function shake(){
+    document.body.classList.add("shake");
+    setTimeout(()=>document.body.classList.remove("shake"),300);
+}
+
+/* NO interactions */
+no.addEventListener("mouseover",moveNo);
+
+no.addEventListener("click",()=>{
+    question.innerText=messages[msgIndex];
+    msgIndex=(msgIndex+1)%messages.length;
+
+    yesSize+=5;
+    yes.style.fontSize=yesSize+"px";
+    yes.style.padding=(12+yesSize/4)+"px "+(20+yesSize/2)+"px";
+
+    shake();
+    moveNo();
+});
+
+/* YES clicked */
+yes.addEventListener("click",()=>{
+    question.innerText="You just made me the happiest person alive <3";
+    yes.style.display="none";
+    no.style.display="none";
+
+    let emojis=["🌹","🧸","🍫"];
+
+    for(let i=0;i<120;i++){
+        let item=document.createElement("div");
+        item.className="falling";
+        item.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+        item.style.left=Math.random()*100+"vw";
+        item.style.animationDuration=(2+Math.random()*3)+"s";
+        document.body.appendChild(item);
+    }
+});
+</script>
+
+</body>
+</html>
